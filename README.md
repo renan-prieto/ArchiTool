@@ -115,4 +115,3 @@ A ferramenta busca transformar uma tarefa repetitiva em um processo simples, rá
 ---
 
 **ArchiTool** — Menos tempo configurando, mais tempo desenvolvendo.
-# ArchiTool
