@@ -1,38 +1,30 @@
 {
   "Python": {
+    "extension": "py",
     "FastAPI": "fastapi new {project}",
-    "Django": "django-admin startproject {project}",
-    "Flask": null,
-    "PyTorch": null,
-    "PyQt": null
+    "Django": "django-admin startproject {project}"
   },
   "PHP": {
+    "extension": "php",
     "Laravel": "composer create-project laravel/laravel {project}",
     "Symfony": "symfony new {project} --webapp",
     "CodeIgniter": "composer create-project codeigniter4/appstarter {project}",
     "CakePHP": "composer create-project --prefer-dist cakephp/app {project}"
   },
   "Ruby": {
+    "extension": "rb",
     "Ruby on Rails": "rails new {project}",
-    "Sinatra": null,
-    "Hanami": "hanami new {project}",
-    "Grape": null
+    "Hanami": "hanami new {project}"
   },
   "C/C++": {
-    "Qt": null,
-    "wxWidgets": null,
-    "GTK": null,
-    "JUCE": null,
-    "Unreal Engine": null
+    "extension": "cpp"
   },
   "Rust": {
-    "Actix Web": null,
-    "Axum": null,
-    "Rocket": null,
-    "Tauri": "npm create tauri-app@latest {project}",
-    "Bevy": null
+    "extension": "rs",
+    "Tauri": "npm create tauri-app@latest {project}"
   },
   "JavaScript": {
+    "extension": "js",
     "React": "npm create vite@latest {project} -- --template react",
     "Vue.js": "npm create vue@latest {project}",
     "Angular": "ng new {project}",
@@ -40,13 +32,14 @@
     "Astro": "npm create astro@latest {project}"
   },
   "NodeJS": {
+    "extension": "js",
     "Express.js": "npx express-generator {project}",
     "NestJS": "nest new {project}",
     "Fastify": "npm init fastify {project}",
-    "Koa": null,
     "Hono": "npm create hono@latest {project}"
   },
   "TypeScript": {
+    "extension": "ts",
     "Next.js": "npx create-next-app@latest {project}",
     "NestJS": "nest new {project}",
     "Angular": "ng new {project}",
@@ -54,6 +47,7 @@
     "SvelteKit": "npx sv create {project}"
   },
   "React": {
+    "extension": "jsx",
     "Next.js": "npx create-next-app@latest {project}",
     "React Native": "npx @react-native-community/cli@latest init {project}",
     "Expo": "npx create-expo-app@latest {project}",
@@ -61,16 +55,12 @@
     "React Router": "npx create-react-router@latest {project}"
   },
   "Java": {
+    "extension": "java",
     "Spring Boot": "spring init {project}",
-    "Jakarta EE": null,
     "Quarkus": "quarkus create app {project}",
-    "Micronaut": "mn create-app {project}",
-    "Hibernate": null
+    "Micronaut": "mn create-app {project}"
   },
   "Zig": {
-    "Jetzig": null,
-    "Zap": null,
-    "httpz": null,
-    "Mach": null
+    "extension": "zig"
   }
 }

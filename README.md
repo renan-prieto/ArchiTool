@@ -19,14 +19,26 @@ Além disso, terá suporte aos frameworks mais utilizados de cada linguagem, per
 - Desenvolvedores iniciantes que procuram exemplos de arquiteturas e organização de código.
 - Equipes de desenvolvimento que buscam padronizar suas estruturas de projetos.
 
+## Como utilizar
+``` python
+architool create [diretorio] -l [linguagem] -f [framework-da-linguagem] -a [arquitetura]
+```
+### Parâmentros
+``` bash
+--language, -l -> definem a linguagem | -não obrigatório
+
+--framework, -f -> definem o framework | -não obrigatório
+
+--architecture, -a -> definem a arquitetura | -OBRIGATÓRIO
+```
+
 ## Planejamento Técnico
 
 | Característica      | Definição                                         |
 | ------------------- | ------------------------------------------------- |
 | Linguagem principal | Python                                            |
-| Arquitetura interna | MVP (Model-View-Presenter)                        |
 | Objetivo            | Automação de estruturas de projetos               |
-| Formato             | Ferramenta de linha de comando (CLI) inicialmente |
+| Formato             | Ferramenta de linha de comando (CLI)              |
 
 ## Suporte a Linguagens e Frameworks
 
@@ -41,9 +53,7 @@ A ferramenta pretende oferecer suporte a diferentes linguagens de programação 
 #### Python 🟡
   - 🟡 FastAPI
   - 🟡 Django
-  - ❌ Flask
-  - ❌ PyTorch
-  - ❌ PyQt
+
 
 #### PHP 🟡
   - 🟡 Laravel
@@ -53,23 +63,12 @@ A ferramenta pretende oferecer suporte a diferentes linguagens de programação 
 
 #### Ruby 🟡
   - 🟡 Ruby on Rails
-  - ❌ Sinatra
   - 🟡 Hanami
-  - ❌ Grape
 
 #### C/C++ 🟡 
-  - ❌ Qt
-  - ❌ wxWidgets
-  - ❌ GTK
-  - ❌ JUCE
-  - ❌ Unreal Engine
 
 #### Rust 🟡
-  - ❌ Actix Web
-  - ❌ Axum
-  - ❌ Rocket
   - 🟡 Tauri
-  - ❌ Bevy
 
 #### JavaScript 🟡 
   - 🟡 React
@@ -82,7 +81,6 @@ A ferramenta pretende oferecer suporte a diferentes linguagens de programação 
   - 🟡 Express.js
   - 🟡 NestJS
   - 🟡 Fastify
-  - ❌ Koa
   - 🟡 Hono
 
 #### TypeScript 🟡
@@ -101,16 +99,10 @@ A ferramenta pretende oferecer suporte a diferentes linguagens de programação 
 
 #### Java 🟡 
   - 🟡 Spring Boot
-  - ❌ Jakarta EE
   - 🟡 Quarkus
   - 🟡 Micronaut
-  - ❌ Hibernate
 
-#### Zig ❌ 
-  - ❌ Jetzig
-  - ❌ Zap
-  - ❌ httpz
-  - ❌ Mach
+#### Zig 🟡 
 
 
 
