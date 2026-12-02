@@ -34,7 +34,7 @@ pipx install .
 ```
 
 ## Como utilizar
-> Tenha em mente que é necessário ter o suporte a criação do framework que será usado. 
+> **Tenha em mente que é necessário ter o suporte a criação do framework que será usado.**
 ``` bash
 architool create [diretorio] -l [linguagem] -f [framework-da-linguagem] -a [arquitetura]
 ```
@@ -123,10 +123,11 @@ A ferramenta pretende oferecer suporte a diferentes linguagens de programação 
 
 ## Propósito
 
-O principal objetivo do Project Architect é reduzir o tempo gasto na configuração inicial de projetos, oferecendo estruturas organizadas, exemplos práticos e suporte a diferentes tecnologias.
+O principal objetivo do Projeto ArchiTool é reduzir o tempo gasto na configuração inicial de projetos, oferecendo estruturas organizadas, exemplos práticos e suporte a diferentes tecnologias.
 
 A ferramenta busca transformar uma tarefa repetitiva em um processo simples, rápido e padronizado.
 
 ---
 
 **ArchiTool** — Menos tempo configurando, mais tempo desenvolvendo.
+# ArchiTool
