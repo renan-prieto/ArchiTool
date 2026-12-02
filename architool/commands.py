@@ -1,7 +1,7 @@
 import typer
 
-from src.createPath import createPath
-from src.useFramework import useFramework
+from architool.createPath import createPath
+from architool.useFramework import useFramework
 
 app = typer.Typer(no_args_is_help=True)
 

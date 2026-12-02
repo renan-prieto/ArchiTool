@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "architool"
+version = "0.1.0"
+description = "Ferramenta de linha de comando para automatizar a criação de estruturas de projetos."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "typer>=0.9",
+]
+
+[project.scripts]
+architool = "architool.commands:app"
+
+[tool.setuptools.packages.find]
+include = ["architool*"]
+
+[tool.setuptools.package-data]
+architool = ["data.json"]

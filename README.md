@@ -19,8 +19,23 @@ Além disso, terá suporte aos frameworks mais utilizados de cada linguagem, per
 - Desenvolvedores iniciantes que procuram exemplos de arquiteturas e organização de código.
 - Equipes de desenvolvimento que buscam padronizar suas estruturas de projetos.
 
+## Instalação
+
+Dentro da raiz do projeto, com o ambiente virtual ativo:
+
+```bash
+pip install -e .
+```
+
+Isso instala o comando `architool` no ambiente. Para tê-lo disponível globalmente (fora do projeto), use o [pipx](https://pipx.pypa.io/):
+
+```bash
+pipx install .
+```
+
 ## Como utilizar
-``` python
+> Tenha em mente que é necessário ter o suporte a criação do framework que será usado. 
+``` bash
 architool create [diretorio] -l [linguagem] -f [framework-da-linguagem] -a [arquitetura]
 ```
 ### Parâmentros

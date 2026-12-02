@@ -1,4 +1,4 @@
-from src.commands import app
+from architool.commands import app
 
 if __name__ == "__main__":
     app()
