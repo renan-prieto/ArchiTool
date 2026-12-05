@@ -1,66 +1,66 @@
 {
-  "Python": {
+  "python": {
     "extension": "py",
-    "FastAPI": "fastapi new {project}",
-    "Django": "django-admin startproject {project}"
+    "fastapi": "fastapi new {project}",
+    "django": "django-admin startproject {project}"
   },
-  "PHP": {
+  "php": {
     "extension": "php",
-    "Laravel": "composer create-project laravel/laravel {project}",
-    "Symfony": "symfony new {project} --webapp",
-    "CodeIgniter": "composer create-project codeigniter4/appstarter {project}",
-    "CakePHP": "composer create-project --prefer-dist cakephp/app {project}"
+    "laravel": "composer create-project laravel/laravel {project}",
+    "symfony": "symfony new {project} --webapp",
+    "codeigniter": "composer create-project codeigniter4/appstarter {project}",
+    "cakephp": "composer create-project --prefer-dist cakephp/app {project}"
   },
-  "Ruby": {
+  "ruby": {
     "extension": "rb",
-    "Ruby on Rails": "rails new {project}",
-    "Hanami": "hanami new {project}"
+    "ruby on rails": "rails new {project}",
+    "hanami": "hanami new {project}"
   },
-  "C/C++": {
+  "c/c++": {
     "extension": "cpp"
   },
-  "Rust": {
+  "rust": {
     "extension": "rs",
-    "Tauri": "npm create tauri-app@latest {project}"
+    "tauri": "npm create tauri-app@latest {project}"
   },
-  "JavaScript": {
+  "javascript": {
     "extension": "js",
-    "React": "npm create vite@latest {project} -- --template react",
-    "Vue.js": "npm create vue@latest {project}",
-    "Angular": "ng new {project}",
-    "Svelte": "npx sv create {project}",
-    "Astro": "npm create astro@latest {project}"
+    "react": "npm create vite@latest {project} -- --template react",
+    "vue.js": "npm create vue@latest {project}",
+    "angular": "ng new {project}",
+    "svelte": "npx sv create {project}",
+    "astro": "npm create astro@latest {project}"
   },
-  "NodeJS": {
+  "nodejs": {
     "extension": "js",
-    "Express.js": "npx express-generator {project}",
-    "NestJS": "nest new {project}",
-    "Fastify": "npm init fastify {project}",
-    "Hono": "npm create hono@latest {project}"
+    "express.js": "npx express-generator {project}",
+    "nestjs": "nest new {project}",
+    "fastify": "npm init fastify {project}",
+    "hono": "npm create hono@latest {project}"
   },
-  "TypeScript": {
+  "typescript": {
     "extension": "ts",
-    "Next.js": "npx create-next-app@latest {project}",
-    "NestJS": "nest new {project}",
-    "Angular": "ng new {project}",
-    "Nuxt": "npm create nuxt@latest {project}",
-    "SvelteKit": "npx sv create {project}"
+    "next.js": "npx create-next-app@latest {project}",
+    "nestjs": "nest new {project}",
+    "angular": "ng new {project}",
+    "nuxt": "npm create nuxt@latest {project}",
+    "sveltekit": "npx sv create {project}"
   },
-  "React": {
+  "react": {
     "extension": "jsx",
-    "Next.js": "npx create-next-app@latest {project}",
-    "React Native": "npx @react-native-community/cli@latest init {project}",
-    "Expo": "npx create-expo-app@latest {project}",
-    "Gatsby": "npx gatsby new {project}",
-    "React Router": "npx create-react-router@latest {project}"
+    "next.js": "npx create-next-app@latest {project}",
+    "react native": "npx @react-native-community/cli@latest init {project}",
+    "expo": "npx create-expo-app@latest {project}",
+    "gatsby": "npx gatsby new {project}",
+    "react router": "npx create-react-router@latest {project}"
   },
-  "Java": {
+  "java": {
     "extension": "java",
-    "Spring Boot": "spring init {project}",
-    "Quarkus": "quarkus create app {project}",
-    "Micronaut": "mn create-app {project}"
+    "spring boot": "spring init {project}",
+    "quarkus": "quarkus create app {project}",
+    "micronaut": "mn create-app {project}"
   },
-  "Zig": {
+  "zig": {
     "extension": "zig"
   }
 }

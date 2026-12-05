@@ -17,6 +17,6 @@ def create(
     architecture: str = typer.Option(..., "--architecture", "-a"),
 ):
     if language and framework:
-        useFramework(language, framework, directory)
+        useFramework(language.lower(), framework.lower(), directory)
 
-    createPath(directory, architecture)
+    createPath(directory, architecture.upper())
