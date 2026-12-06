@@ -1,6 +1,6 @@
 import os
 
-def createPath(directory, arch):
+def getPaths(arch):
     if arch == "MVC":
         paths = ["models", "views", "controllers"]
     elif arch == "MVP":
@@ -12,6 +12,9 @@ def createPath(directory, arch):
     elif arch == "VIPER":
         paths = ["views", "interactors", "presenters", "entitys", "routes"]
     
+    return paths
+
+def createPath(directory, arch, paths):    
     if os.path.isdir(directory):
         pass
     else:
@@ -20,3 +23,4 @@ def createPath(directory, arch):
     
     for i in paths:
         os.mkdir(f"{directory}/src/{i}")
+

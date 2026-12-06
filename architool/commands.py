@@ -2,6 +2,8 @@ import typer
 
 from architool.createPath import createPath
 from architool.useFramework import useFramework
+from architool.createArchive import createArchives
+from architool.createPath import getPaths
 
 app = typer.Typer(no_args_is_help=True)
 
@@ -19,4 +21,6 @@ def create(
     if language and framework:
         useFramework(language.lower(), framework.lower(), directory)
 
-    createPath(directory, architecture.upper())
+    paths = getPaths(architecture.upper())
+    createPath(directory, architecture.upper(), paths)
+    createArchives(language.lower(), paths, directory)
