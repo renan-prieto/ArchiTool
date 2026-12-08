@@ -11,16 +11,35 @@ def getPaths(arch):
         paths = ["models", "views", "viewmodels", "coodinators"]
     elif arch == "VIPER":
         paths = ["views", "interactors", "presenters", "entitys", "routes"]
-    
     return paths
 
-def createPath(directory, arch, paths):    
-    if os.path.isdir(directory):
-        pass
-    else:
+def createPath(directory, arch, paths, type):    
+    if os.path.isdir(directory) == False:
         os.mkdir(directory)
-    os.mkdir(f"{directory}/src")
+    if type == "fullstack":
+        os.mkdir(f"{directory}/backend")
+        os.mkdir(f"{directory}/backend/src")
+
+        os.mkdir(f"{directory}/frontend")
+        os.mkdir(f"{directory}/frontend/src")
+
+
+        os.mkdir(f"{directory}/database")
+
+        os.mkdir(f"{directory}/docker")
+        os.mkdir(f"{directory}/docker/frontend")
+        os.mkdir(f"{directory}/docker/backend")
+
+        os.mkdir(f"{directory}/.ia")
+        os.mkdir(f"{directory}/.ia/skills")
+
+        for i in paths:
+            os.mkdir(f"{directory}/backend/src/{i}")
+            os.mkdir(f"{directory}/frontend/src/{i}")
+
+    else:
+        os.mkdir(f"{directory}/src")
     
-    for i in paths:
-        os.mkdir(f"{directory}/src/{i}")
+        for i in paths:
+            os.mkdir(f"{directory}/src/{i}")
 

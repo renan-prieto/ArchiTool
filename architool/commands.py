@@ -17,10 +17,11 @@ def create(
     language: str = typer.Option(None, "--language", "-l"),
     framework: str = typer.Option(None, "--framework", "-f"),
     architecture: str = typer.Option(..., "--architecture", "-a"),
+    type: str = typer.Option(..., "--type", "-t", help="Type of project to create (backend, frontend, fullstack)")
 ):
     if language and framework:
         useFramework(language.lower(), framework.lower(), directory)
 
     paths = getPaths(architecture.upper())
-    createPath(directory, architecture.upper(), paths)
-    createArchives(language.lower(), paths, directory)
+    createPath(directory, architecture.upper(), paths, type.lower())
+    createArchives(language.lower(), paths, directory, type.lower())
