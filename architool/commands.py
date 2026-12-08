@@ -23,5 +23,5 @@ def create(
         useFramework(language.lower(), framework.lower(), directory)
 
     paths = getPaths(architecture.upper())
-    createPath(directory, architecture.upper(), paths, type.lower())
+    createPath(directory, architecture.upper(), type.lower())
     createArchives(language.lower(), paths, directory, type.lower())

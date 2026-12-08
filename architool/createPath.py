@@ -1,45 +1,59 @@
 import os
 
+ARCHITECTURES = {
+    "MVC": ["models", "views", "controllers"],
+    "MVP": ["models", "views", "presenters"],
+    "MVVM": ["models", "views", "viewmodels"],
+    "MVVMC": ["models", "views", "viewmodels", "coordinators"],
+    "VIPER": ["views", "interactors", "presenters", "entities", "routes"]
+}
+
+PROJECT_TYPES = {
+    "fullstack": [
+        "backend/src",
+        "frontend/src",
+        "database/migrations",
+        "docker/frontend",
+        "docker/backend",
+        ".ia/skills"
+    ],
+    "monolithic": [
+        "src/backend",
+        "src/frontend",
+        "src/database/migrations",
+        "docker"
+        ".ia/skills"
+    ],
+    "front_back_end": [
+        "src",
+        "docker"
+        ".ia/skills"
+
+    ]
+}
+
 def getPaths(arch):
-    if arch == "MVC":
-        paths = ["models", "views", "controllers"]
-    elif arch == "MVP":
-        paths = ["models", "views", "presenters"]
-    elif arch == "MVVM":
-        paths = ["models", "views", "viewmodels"]
-    elif arch == "MVVMC":
-        paths = ["models", "views", "viewmodels", "coodinators"]
-    elif arch == "VIPER":
-        paths = ["views", "interactors", "presenters", "entitys", "routes"]
-    return paths
+    return ARCHITECTURES.get(arch, [])
 
-def createPath(directory, arch, paths, type):    
-    if os.path.isdir(directory) == False:
-        os.mkdir(directory)
-    if type == "fullstack":
-        os.mkdir(f"{directory}/backend")
-        os.mkdir(f"{directory}/backend/src")
-
-        os.mkdir(f"{directory}/frontend")
-        os.mkdir(f"{directory}/frontend/src")
-
-
-        os.mkdir(f"{directory}/database")
-
-        os.mkdir(f"{directory}/docker")
-        os.mkdir(f"{directory}/docker/frontend")
-        os.mkdir(f"{directory}/docker/backend")
-
-        os.mkdir(f"{directory}/.ia")
-        os.mkdir(f"{directory}/.ia/skills")
-
-        for i in paths:
-            os.mkdir(f"{directory}/backend/src/{i}")
-            os.mkdir(f"{directory}/frontend/src/{i}")
-
-    else:
-        os.mkdir(f"{directory}/src")
+def createPath(directory, arch, type):    
+    if type not in PROJECT_TYPES:
+        print("Invalid project type.")
+        return
     
-        for i in paths:
-            os.mkdir(f"{directory}/src/{i}")
+    paths = PROJECT_TYPES[type]
 
+    for path in paths:
+        os.makedirs(
+            os.path.join(directory, path),
+            exist_ok=True
+        )
+
+        architecture_paths = getPaths(arch)
+
+        for base in paths:
+            if base.endswith("src") or base in ("src/backend", "src/frontend"):
+                for folder in architecture_paths:
+                    os.makedirs(
+                        os.path.join(directory, base, folder),
+                        exist_ok=True
+                    )
