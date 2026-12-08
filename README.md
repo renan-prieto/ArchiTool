@@ -68,7 +68,12 @@ architool --help
 A sintaxe principal é:
 
 ```bash
-architool create <meu-projeto> --language <linguagem> --architecture <arquitetura> --type <tipo> [--framework <framework>]
+architool create <nome-do-projeto> --language <linguagem> --architecture <arquitetura> --type <tipo> --framework <framework>
+
+//OU DE FORMA CURTA
+
+architool create <nome-do-projeto> -l <linguagem> -a <arquitetura> -t <tipo> -f <framework>
+
 ```
 
 Os parâmetros são:
@@ -79,7 +84,16 @@ Os parâmetros são:
 | `--language` | `-l` | Atualmente recomendado | Linguagem usada para a extensão dos arquivos e identificação do framework |
 | `--framework` | `-f` | Opcional | Framework usado para gerar o scaffold inicial |
 | `--architecture` | `-a` | ✅ | Arquitetura de pastas: `MVC`, `MVP`, `MVVM`, `MVVMC` ou `VIPER` |
-| `--type` | `-t` | ✅ | Tipo do projeto: `backend`, `frontend` ou `fullstack` |
+| `--type` | `-t` | ✅ | Tipo do projeto: `backend`, `frontend`, `fullstack` ou `monolithic` |
+
+### Tipos de projeto
+
+| Tipo | Estrutura principal | Arquivos adicionais |
+|---|---|---|
+| `backend` | `src/` | Nenhum arquivo extra específico |
+| `frontend` | `src/` | Nenhum arquivo extra específico |
+| `fullstack` | `backend/src/` e `frontend/src/` | Dockerfiles, `.env.example`, `docker-compose.yml` e `.dockerignore` |
+| `monolithic` | `src/backend/` e `src/frontend/` | `.env.example`, `docker-compose.yml` e `.dockerignore` |
 
 ### Exemplos
 
@@ -93,6 +107,12 @@ Criar uma estrutura frontend em JavaScript:
 
 ```bash
 architool create meu-projeto-web -l javascript -a MVP -t frontend
+```
+
+Criar um projeto monolítico com backend e frontend separados internamente:
+
+```bash
+architool create meu-monolith -l typescript -a MVC -t monolithic
 ```
 
 Criar uma aplicação fullstack com Django:
@@ -127,15 +147,48 @@ Para `fullstack`, a estrutura inclui diretórios separados e recursos básicos d
 meu-projeto/
 ├── backend/
 │   └── src/
+│       ├── models/
+│       ├── views/
+│       └── controllers/
 ├── frontend/
 │   └── src/
+│       ├── models/
+│       ├── views/
+│       └── controllers/
 ├── database/
+│   └── migrations/
 ├── docker/
 │   ├── backend/
+│   │   └── Dockerfile
 │   └── frontend/
+│       └── Dockerfile
 ├── .ia/
 │   └── skills/
 ├── .env.example
+├── .dockerignore
+└── docker-compose.yml
+```
+
+Para `monolithic`, o código backend e frontend fica dentro de `src/`:
+
+```text
+meu-projeto/
+├── src/
+│   ├── backend/
+│   │   ├── models/
+│   │   ├── views/
+│   │   └── controllers/
+│   └── frontend/
+│       ├── models/
+│       ├── views/
+│       └── controllers/
+├── database/
+│   └── migrations/
+├── docker/
+├── .ia/
+│   └── skills/
+├── .env.example
+├── .dockerignore
 └── docker-compose.yml
 ```
 
@@ -201,10 +254,13 @@ Este projeto está em estágio inicial e algumas partes ainda são protótipos.
 
 - Interface de linha de comando com Typer;
 - seleção de arquitetura e tipo de projeto;
-- criação de diretórios para backend, frontend e fullstack;
+- criação idempotente de diretórios com `exist_ok=True`;
+- suporte ao tipo `fullstack`, com backend e frontend separados;
+- suporte ao tipo `monolithic`, com backend e frontend sob `src/`;
+- criação de diretórios de banco, Docker e `.ia/skills` para estruturas que os utilizam;
 - criação de arquivos de exemplo com extensões por linguagem;
+- criação de arquivos básicos de Docker e ambiente para `fullstack` e `monolithic`;
 - configuração de scaffolds para diversos frameworks;
-- arquivos básicos para Docker e ambiente fullstack;
 - instalação editável via `pip` e suporte a `pipx`.
 
 ### Ainda não implementado ou limitado
@@ -215,12 +271,12 @@ Este projeto está em estágio inicial e algumas partes ainda são protótipos.
 - validação explícita das arquiteturas e linguagens;
 - execução segura e isolada dos comandos dos frameworks;
 - suporte consistente a frameworks em todas as linguagens listadas;
-- configuração completa de C/C++ e Zig;
+- configuração completa de C/C++, Zig e dos tipos `backend`/`frontend` no mapeamento de criação de diretórios;
 - documentação integrada ao próprio CLI com exemplos detalhados;
 - licença definida no projeto;
 - ambiente interativo para escolher linguagem, framework e arquitetura.
 
-Alguns identificadores internos ainda possuem nomes com erros de grafia, como `coodinators` e `entitys`. Eles fazem parte da geração atual e podem ser corrigidos em uma revisão futura sem alterar o propósito da ferramenta.
+Alguns identificadores internos antigos já foram corrigidos na refatoração atual. Vale destacar que o código ainda precisa de uma revisão de mapeamentos e validações para cobrir todos os tipos declarados pelo CLI.
 
 ---
 
@@ -229,8 +285,8 @@ Alguns identificadores internos ainda possuem nomes com erros de grafia, como `c
 Clone o repositório e instale as dependências em modo editável:
 
 ```bash
-git clone <url-do-repositorio>
-cd architooll
+git clone https://github.com/renan-prieto/ArchiTool.git
+cd architool
 python -m venv .venv
 source .venv/bin/activate
 pip install -e .
