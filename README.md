@@ -73,7 +73,6 @@ architool create <nome-do-projeto> --language <linguagem> --architecture <arquit
 //OU DE FORMA CURTA
 
 architool create <nome-do-projeto> -l <linguagem> -a <arquitetura> -t <tipo> -f <framework>
-
 ```
 
 Os parâmetros são:

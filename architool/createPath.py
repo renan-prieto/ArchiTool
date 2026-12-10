@@ -21,14 +21,13 @@ PROJECT_TYPES = {
         "src/backend",
         "src/frontend",
         "src/database/migrations",
-        "docker"
+        "docker",
         ".ia/skills"
     ],
     "front_back_end": [
         "src",
-        "docker"
+        "docker",
         ".ia/skills"
-
     ]
 }
 
