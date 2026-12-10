@@ -1,0 +1,14 @@
+{
+  "fullstack": [
+    "docker/frontend/Dockerfile",
+    "docker/backend/Dockerfile",
+    ".env.example",
+    "docker-compose.yml",
+    ".dockerignore"
+  ],
+  "monolithic": [
+    ".env.example",
+    "docker-compose.yml",
+    ".dockerignore"
+  ]
+}

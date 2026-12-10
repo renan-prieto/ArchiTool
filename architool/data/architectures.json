@@ -1,0 +1,7 @@
+{
+  "MVC": ["models", "views", "controllers"],
+  "MVP": ["models", "views", "presenters"],
+  "MVVM": ["models", "views", "viewmodels"],
+  "MVVMC": ["models", "views", "viewmodels", "coordinators"],
+  "VIPER": ["views", "interactors", "presenters", "entities", "routes"]
+}

@@ -1,0 +1,35 @@
+{
+  "fullstack": ["backend/src", "frontend/src"],
+  "monolithic": ["src/backend", "src/frontend"],
+  "backend": ["src"],
+  "frontend": ["src"],
+  "backend-layered": [
+    "src/services",
+    "src/schemas",
+    "src/repositories",
+    "src/database",
+    "src/middlewares",
+    "src/routes",
+    "tests",
+    "src/models",
+    "src/controllers"
+  ],
+  "backend-modular": [
+    "src/modules/shared/database",
+    "src/modules/shared/middlewares",
+    "src/modules/shared/config",
+    "src/modules/shared/utils"
+  ],
+  "backend-multi-service": [
+    "src/services/{any}-service/src/controllers",
+    "src/services/{any}-service/src/services",
+    "src/services/{any}-service/src/repositories",
+    "src/services/{any}-service/src/models",
+    "src/services/{any}-service/src/schemas",
+    "src/services/{any}-service/src/routes",
+    "src/services/{any}-service/tests",
+    "src/gateway",
+    "src/infrastructure/database",
+    "src/infrastructure/messaging"
+  ]
+}

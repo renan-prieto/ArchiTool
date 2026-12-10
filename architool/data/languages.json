@@ -25,34 +25,34 @@
   },
   "javascript": {
     "extension": "js",
-    "react": "npm create vite@latest {project} -- --template react",
-    "vue.js": "npm create vue@latest {project}",
+    "react": "npm --yes create vite@latest {project} -- --template react",
+    "vue.js": "npm --yes create vue@latest {project}",
     "angular": "ng new {project}",
     "svelte": "npx sv create {project}",
-    "astro": "npm create astro@latest {project}"
+    "astro": "npm --yes create astro@latest {project}"
   },
   "nodejs": {
     "extension": "js",
-    "express.js": "npx express-generator {project}",
+    "express.js": "npx --yes express-generator {project}",
     "nestjs": "nest new {project}",
-    "fastify": "npm init fastify {project}",
-    "hono": "npm create hono@latest {project}"
+    "fastify": "npm --yes init fastify {project}",
+    "hono": "npm --yes create hono@latest {project}"
   },
   "typescript": {
     "extension": "ts",
-    "next.js": "npx create-next-app@latest {project}",
+    "next.js": "npx --yes create-next-app@latest {project}",
     "nestjs": "nest new {project}",
     "angular": "ng new {project}",
-    "nuxt": "npm create nuxt@latest {project}",
-    "sveltekit": "npx sv create {project}"
+    "nuxt": "npm --yes create nuxt@latest {project}",
+    "sveltekit": "npx --yes create svelte@latest {project}"
   },
   "react": {
     "extension": "jsx",
-    "next.js": "npx create-next-app@latest {project}",
-    "react native": "npx @react-native-community/cli@latest init {project}",
-    "expo": "npx create-expo-app@latest {project}",
-    "gatsby": "npx gatsby new {project}",
-    "react router": "npx create-react-router@latest {project}"
+    "next.js": "npx --yes create-next-app@latest {project}",
+    "react native": "npx --yes @react-native-community/cli@latest init {project}",
+    "expo": "npx --yes create-expo-app@latest {project}",
+    "gatsby": "npx --yes gatsby new {project}",
+    "react router": "npx --yes create-react-router@latest {project}"
   },
   "java": {
     "extension": "java",

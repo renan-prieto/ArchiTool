@@ -7,6 +7,7 @@
 > O ArchiTool é uma ferramenta de linha de comando escrita em Python que cria automaticamente diretórios e arquivos iniciais com arquiteturas populares, além de poder iniciar projetos com frameworks conhecidos.
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Version](https://img.shields.io/badge/version-0.2.0-blue)](./pyproject.toml)
 [![Typer](https://img.shields.io/badge/CLI-Typer-00ADD8)](https://typer.tiangolo.com/)
 [![License](https://img.shields.io/badge/license-verificar-f59e0b)](./)
 
@@ -128,6 +129,55 @@ architool create minha-aplicacao \
 >
 > Para que o framework seja criado corretamente, suas dependências e ferramentas de linha de comando devem estar instaladas no sistema.
 
+### Configuração por arquivo JSON
+
+O arquivo `config.json` permite criar o projeto sem repetir todas as opções na linha de comando. Ele pode ser gerado pelo modelo atual e depois personalizado:
+
+```bash
+architool jsonfile --init-config
+architool jsonfile --use-config --config config.json
+```
+
+Estrutura completa aceita pelo ArchiTool:
+
+```json
+{
+  "name": "meu-projeto",
+  "project_type": "fullstack",
+  "architecture": "MVC",
+  "project_structure": "monolithic",
+  "backend": {
+    "type": "rest",
+    "language": "python",
+    "framework": "django",
+    "modules": [
+      "auth",
+      "user"
+    ]
+  },
+  "frontend": {
+    "language": "typescript",
+    "framework": "next.js"
+  },
+  "features": {
+    "docker": true,
+    "ai_skills": true
+  }
+}
+```
+
+- `name`: nome da pasta raiz que será criada;
+- `project_type`: `backend`, `frontend`, `fullstack` ou `monolithic`;
+- `architecture`: `MVC`, `MVP`, `MVVM`, `MVVMC` ou `VIPER`;
+- `project_structure`: pode ser `modular`, `monolithic`, `layered` ou `multi-service` conforme o tipo de projeto;
+- `backend.language` e `backend.framework`: linguagem e scaffold usados no backend;
+- `frontend.language` e `frontend.framework`: linguagem e scaffold usados no frontend;
+- `backend.modules`: lista de módulos ou serviços que também terão pastas geradas;
+- `features.docker`: habilita arquivos e diretórios relacionados a Docker;
+- `features.ai_skills`: habilita a pasta `.ia/skills`.
+
+Valores vazios no modelo gerado pelo `--init-config` devem ser preenchidos antes da execução de `--use-config`.
+
 ### Estrutura gerada
 
 Para projetos `backend` ou `frontend`, o ArchiTool cria:
@@ -245,37 +295,45 @@ Também são criados arquivos de exemplo vazios nas camadas da arquitetura. A ex
 
 ---
 
-## Estado atual do projeto !!!
+## Estado atual do projeto
 
-Este projeto está em estágio inicial e algumas partes ainda são protótipos.
+### Atualizações da versão 0.2.0
+
+- novo fluxo de criação por `config.json`, com `--init-config`, `--use-config` e `--config`;
+- validação de tipos de projeto e arquiteturas diretamente no CLI e no carregamento do JSON;
+- suporte ampliado ao projeto `monolithic` e à criação separada de backend e frontend;
+- suporte a módulos backend e estruturas `layered`, `modular` e `multi-service`;
+- opções independentes para habilitar Docker e `.ia/skills` pela configuração;
+- configurações internas divididas em arquivos JSON específicos para linguagens, arquiteturas, tipos e arquivos extras;
+- normalização de identificadores de linguagem, incluindo `Node.js` e variantes de C/C++;
+- correções no empacotamento dos arquivos de dados no `pyproject.toml`.
 
 ### Implementado
 
 - Interface de linha de comando com Typer;
 - seleção de arquitetura e tipo de projeto;
 - criação idempotente de diretórios com `exist_ok=True`;
-- suporte ao tipo `fullstack`, com backend e frontend separados;
-- suporte ao tipo `monolithic`, com backend e frontend sob `src/`;
-- criação de diretórios de banco, Docker e `.ia/skills` para estruturas que os utilizam;
+- suporte aos tipos `backend`, `frontend`, `fullstack` e `monolithic`;
+- criação de módulos e pastas específicas para estruturas backend configuradas;
+- criação de diretórios de banco, Docker e `.ia/skills` quando habilitados;
 - criação de arquivos de exemplo com extensões por linguagem;
 - criação de arquivos básicos de Docker e ambiente para `fullstack` e `monolithic`;
 - configuração de scaffolds para diversos frameworks;
+- criação de projeto a partir de um arquivo JSON;
 - instalação editável via `pip` e suporte a `pipx`.
 
 ### Ainda não implementado ou limitado
 
 - testes automatizados;
 - nomes de arquivo e conteúdo realmente personalizáveis;
-- tratamento completo de diretórios já existentes;
-- validação explícita das arquiteturas e linguagens;
+- tratamento completo de diretórios já existentes e prevenção de sobrescrita;
 - execução segura e isolada dos comandos dos frameworks;
 - suporte consistente a frameworks em todas as linguagens listadas;
-- configuração completa de C/C++, Zig e dos tipos `backend`/`frontend` no mapeamento de criação de diretórios;
+- configuração completa de C/C++ e Zig;
 - documentação integrada ao próprio CLI com exemplos detalhados;
 - licença definida no projeto;
-- ambiente interativo para escolher linguagem, framework e arquitetura.
-
-Alguns identificadores internos antigos já foram corrigidos na refatoração atual. Vale destacar que o código ainda precisa de uma revisão de mapeamentos e validações para cobrir todos os tipos declarados pelo CLI.
+- ambiente interativo para escolher linguagem, framework e arquitetura;
+- validação completa de todas as combinações de linguagem, framework e estrutura.
 
 ---
 

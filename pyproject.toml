@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "architool"
-version = "0.1.0"
+version = "0.2.0"
 description = "Ferramenta de linha de comando para automatizar a criação de estruturas de projetos."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -19,4 +19,4 @@ architool = "architool.commands:app"
 include = ["architool*"]
 
 [tool.setuptools.package-data]
-architool = ["data.json"]
+architool = ["data/*.json"]

@@ -1,0 +1,57 @@
+{
+  "fullstack": [
+    "backend/src",
+    "frontend/src",
+    "database/migrations",
+    "docker/frontend",
+    "docker/backend",
+    ".ia/skills"
+  ],
+  "monolithic": [
+    "src/backend",
+    "src/frontend",
+    "src/database/migrations",
+    "docker",
+    ".ia/skills"
+  ],
+  "frontend": [
+    "src",
+    "docker",
+    ".ia/skills"
+  ],
+  "backend": [
+    "src",
+    "docker",
+    ".ia/skills"
+  ],
+  "backend-layered": [
+    "src/services",
+    "src/schemas",
+    "src/repositories",
+    "src/database",
+    "src/middlewares",
+    "src/routes",
+    "src/models",
+    "src/controllers",
+    "tests",
+    "docker",
+    ".ia/skills"
+  ],
+  "backend-modular": [
+    "src/modules/shared/database",
+    "src/modules/shared/middlewares",
+    "src/modules/shared/config",
+    "src/modules/shared/utils",
+    "docker",
+    ".ia/skills"
+  ],
+  "backend-multi-service": [
+    "src/services",
+    "src/gateway",
+    "src/infrastructure/database",
+    "src/infrastructure/messaging",
+    "tests",
+    "docker",
+    ".ia/skills"
+  ]
+}
