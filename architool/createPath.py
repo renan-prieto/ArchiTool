@@ -15,7 +15,7 @@ def getPaths(arch):
     return architectures.get(str(arch).upper(), [])
 
 
-def createPath(directory, arch, type, docker=True, ai_skills=True, modules=None):
+def createPath(directory, arch, type, docker, ai_skills, modules=None):
     project_types = _load_json("project_types.json")
 
     if type not in project_types:

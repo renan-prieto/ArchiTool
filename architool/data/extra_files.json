@@ -7,8 +7,16 @@
     ".dockerignore"
   ],
   "monolithic": [
+    "docker/backend/Dockerfile",
+    "docker/frontend/Dockerfile",
     ".env.example",
     "docker-compose.yml",
     ".dockerignore"
+  ],
+  "backend": [
+    "docker/backend/Dockerfile"
+  ],
+  "frontend": [
+    "docker/frontend/Dockerfile"
   ]
 }

@@ -69,11 +69,8 @@ architool --help
 A sintaxe principal é:
 
 ```bash
-architool create <nome-do-projeto> --language <linguagem> --architecture <arquitetura> --type <tipo> --framework <framework>
-
-//OU DE FORMA CURTA
-
-architool create <nome-do-projeto> -l <linguagem> -a <arquitetura> -t <tipo> -f <framework>
+architool create <nome-do-projeto> --architecture <arquitetura> --type <tipo> [opções]
+architool create <nome-do-projeto> -a <arquitetura> -t <tipo> [opções]
 ```
 
 Os parâmetros são:
@@ -81,19 +78,23 @@ Os parâmetros são:
 | Parâmetro | Forma curta | Obrigatório | Descrição |
 |---|---|:---:|---|
 | `create` | — | ✅ | Cria a pasta raiz do projeto |
-| `--language` | `-l` | Atualmente recomendado | Linguagem usada para a extensão dos arquivos e identificação do framework |
+| `--language` | `-l` | Não | Linguagem usada para a extensão dos arquivos e identificação do framework |
 | `--framework` | `-f` | Opcional | Framework usado para gerar o scaffold inicial |
 | `--architecture` | `-a` | ✅ | Arquitetura de pastas: `MVC`, `MVP`, `MVVM`, `MVVMC` ou `VIPER` |
 | `--type` | `-t` | ✅ | Tipo do projeto: `backend`, `frontend`, `fullstack` ou `monolithic` |
+| `--docker` / `--no-docker` | — | Não | Inclui ou omite os arquivos e diretórios Docker; habilitado por padrão |
+| `--ai-skills` / `--no-ai-skills` | — | Não | Inclui ou omite `.ia/skills`; habilitado por padrão |
 
 ### Tipos de projeto
 
 | Tipo | Estrutura principal | Arquivos adicionais |
 |---|---|---|
-| `backend` | `src/` | Nenhum arquivo extra específico |
-| `frontend` | `src/` | Nenhum arquivo extra específico |
+| `backend` | `src/` | `docker/backend/Dockerfile` |
+| `frontend` | `src/` | `docker/frontend/Dockerfile` |
 | `fullstack` | `backend/src/` e `frontend/src/` | Dockerfiles, `.env.example`, `docker-compose.yml` e `.dockerignore` |
-| `monolithic` | `src/backend/` e `src/frontend/` | `.env.example`, `docker-compose.yml` e `.dockerignore` |
+| `monolithic` | `src/backend/` e `src/frontend/` | Dockerfiles, `.env.example`, `docker-compose.yml` e `.dockerignore` |
+
+No comando `create`, a arquitetura (`-a`) e o tipo (`-t`) são obrigatórios. Linguagem e framework são opcionais; sem linguagem, os arquivos de exemplo são criados sem extensão. O comando direto aceita um framework por execução. Para configurar scaffolds independentes de backend e frontend, use `config.json`.
 
 ### Exemplos
 
@@ -127,7 +128,7 @@ architool create minha-aplicacao \
 
 > Ao informar linguagem e framework, o ArchiTool executa primeiro o comando de scaffold configurado no projeto.
 >
-> Para que o framework seja criado corretamente, suas dependências e ferramentas de linha de comando devem estar instaladas no sistema.
+> O comando de scaffold precisa estar disponível no sistema. O ArchiTool ignora o scaffold se o diretório de destino já contiver arquivos.
 
 ### Configuração por arquivo JSON
 
@@ -145,9 +146,7 @@ Estrutura completa aceita pelo ArchiTool:
   "name": "meu-projeto",
   "project_type": "fullstack",
   "architecture": "MVC",
-  "project_structure": "monolithic",
   "backend": {
-    "type": "rest",
     "language": "python",
     "framework": "django",
     "modules": [
@@ -169,14 +168,16 @@ Estrutura completa aceita pelo ArchiTool:
 - `name`: nome da pasta raiz que será criada;
 - `project_type`: `backend`, `frontend`, `fullstack` ou `monolithic`;
 - `architecture`: `MVC`, `MVP`, `MVVM`, `MVVMC` ou `VIPER`;
-- `project_structure`: pode ser `modular`, `monolithic`, `layered` ou `multi-service` conforme o tipo de projeto;
+- `project_structure`: no momento, só altera projetos `backend`; use `layered`, `modular` ou `multi-service`. Nos outros tipos, essa opção não altera a estrutura;
 - `backend.language` e `backend.framework`: linguagem e scaffold usados no backend;
 - `frontend.language` e `frontend.framework`: linguagem e scaffold usados no frontend;
-- `backend.modules`: lista de módulos ou serviços que também terão pastas geradas;
+- `backend.modules`: lista de módulos ou serviços que também terão pastas geradas em `src/modules`, `src/services` (backend) ou `backend/src/modules` (fullstack);
 - `features.docker`: habilita arquivos e diretórios relacionados a Docker;
 - `features.ai_skills`: habilita a pasta `.ia/skills`.
 
-Valores vazios no modelo gerado pelo `--init-config` devem ser preenchidos antes da execução de `--use-config`.
+`name`, `project_type` e `architecture` são obrigatórios. Preencha também os campos de linguagem/framework que quiser usar: valores vazios no modelo gerado por `--init-config` não iniciam um scaffold.
+
+Para projetos `backend`, `project_structure` pode ser `layered`, `modular` ou `multi-service`. `layered` separa camadas como rotas, controladores e repositórios; `modular` cria uma base compartilhada em `src/modules/shared` e aceita diretórios adicionais em `backend.modules`; `multi-service` cria diretórios de serviços, gateway e infraestrutura. Os caminhos de serviço ainda são genéricos e podem precisar de ajuste manual. Esses valores não são opções do comando `create` direto.
 
 ### Estrutura gerada
 
@@ -227,13 +228,17 @@ meu-projeto/
 │   │   ├── models/
 │   │   ├── views/
 │   │   └── controllers/
-│   └── frontend/
+│   ├── frontend/
 │       ├── models/
 │       ├── views/
 │       └── controllers/
-├── database/
-│   └── migrations/
+│   └── database/
+│       └── migrations/
 ├── docker/
+│   ├── backend/
+│   │   └── Dockerfile
+│   └── frontend/
+│       └── Dockerfile
 ├── .ia/
 │   └── skills/
 ├── .env.example
@@ -317,7 +322,7 @@ Também são criados arquivos de exemplo vazios nas camadas da arquitetura. A ex
 - criação de módulos e pastas específicas para estruturas backend configuradas;
 - criação de diretórios de banco, Docker e `.ia/skills` quando habilitados;
 - criação de arquivos de exemplo com extensões por linguagem;
-- criação de arquivos básicos de Docker e ambiente para `fullstack` e `monolithic`;
+- criação de arquivos vazios de Docker e ambiente para `backend`, `frontend`, `fullstack` e `monolithic`;
 - configuração de scaffolds para diversos frameworks;
 - criação de projeto a partir de um arquivo JSON;
 - instalação editável via `pip` e suporte a `pipx`.
@@ -332,7 +337,6 @@ Também são criados arquivos de exemplo vazios nas camadas da arquitetura. A ex
 - configuração completa de C/C++ e Zig;
 - documentação integrada ao próprio CLI com exemplos detalhados;
 - licença definida no projeto;
-- ambiente interativo para escolher linguagem, framework e arquitetura;
 - validação completa de todas as combinações de linguagem, framework e estrutura.
 
 ---

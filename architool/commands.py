@@ -150,6 +150,8 @@ def create(
     framework: str = typer.Option(None, "--framework", "-f"),
     architecture: str = typer.Option(..., "--architecture", "-a"),
     type: str = typer.Option(..., "--type", "-t", help="Tipo do projeto: backend, frontend, fullstack ou monolithic"),
+    docker: bool = typer.Option(True, "--docker/--no-docker", help="Incluir ou não arquivos Docker"),
+    ai_skills: bool = typer.Option(True, "--ai-skills/--no-ai-skills", help="Incluir ou não habilidades de IA"),
 ):
     normalized_language = _normalize_language(language)
 
@@ -171,8 +173,15 @@ def create(
         useFramework(normalized_language, framework.lower(), target)
 
     paths = getPaths(normalized_architecture)
-    createPath(directory, normalized_architecture, normalized_type)
-    createArchives(normalized_language, paths, directory, normalized_type)
+    createPath(directory, normalized_architecture, normalized_type, docker, ai_skills)
+    createArchives(
+        normalized_language,
+        paths,
+        directory,
+        normalized_type,
+        docker=docker,
+        ai_skills=ai_skills,
+    )
 
 
 @app.command()
