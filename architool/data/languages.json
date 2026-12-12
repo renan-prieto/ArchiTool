@@ -40,6 +40,7 @@
   },
   "typescript": {
     "extension": "ts",
+    "react": "npm create vite@latest {project} -- --template react-ts",
     "next.js": "npx --yes create-next-app@latest {project}",
     "nestjs": "nest new {project}",
     "angular": "ng new {project}",

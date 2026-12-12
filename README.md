@@ -89,10 +89,10 @@ Os parâmetros são:
 
 | Tipo | Estrutura principal | Arquivos adicionais |
 |---|---|---|
-| `backend` | `src/` | `docker/backend/Dockerfile` |
-| `frontend` | `src/` | `docker/frontend/Dockerfile` |
-| `fullstack` | `backend/src/` e `frontend/src/` | Dockerfiles, `.env.example`, `docker-compose.yml` e `.dockerignore` |
-| `monolithic` | `src/backend/` e `src/frontend/` | Dockerfiles, `.env.example`, `docker-compose.yml` e `.dockerignore` |
+| `backend` | `src/` | Dockerfile de backend em `docker/backend/Dockerfile` |
+| `frontend` | `src/` | Dockerfile de frontend em `docker/frontend/Dockerfile` |
+| `fullstack` | `backend/src/` e `frontend/src/` | Dockerfiles de backend e frontend, `.env.example`, `docker-compose.yml` e `.dockerignore` |
+| `monolithic` | `src/backend/` e `src/frontend/` | Dockerfiles de backend e frontend, `.env.example`, `docker-compose.yml` e `.dockerignore` |
 
 No comando `create`, a arquitetura (`-a`) e o tipo (`-t`) são obrigatórios. Linguagem e framework são opcionais; sem linguagem, os arquivos de exemplo são criados sem extensão. O comando direto aceita um framework por execução. Para configurar scaffolds independentes de backend e frontend, use `config.json`.
 
@@ -129,6 +129,115 @@ architool create minha-aplicacao \
 > Ao informar linguagem e framework, o ArchiTool executa primeiro o comando de scaffold configurado no projeto.
 >
 > O comando de scaffold precisa estar disponível no sistema. O ArchiTool ignora o scaffold se o diretório de destino já contiver arquivos.
+
+### Docker
+
+Docker é habilitado por padrão. Ao criar o projeto, o ArchiTool escreve conteúdo inicial nos Dockerfiles, em vez de criar arquivos vazios. Em `fullstack` e `monolithic`, também gera um Compose para iniciar os serviços de backend e frontend juntos.
+
+Para criar e iniciar um projeto fullstack usando os padrões do CLI:
+
+```bash
+architool create minha-aplicacao -l python -a MVC -t fullstack
+cd minha-aplicacao
+cp .env.example .env
+docker compose up --build
+```
+
+Para encerrar os containers:
+
+```bash
+docker compose down
+```
+
+O Compose publica o backend na porta `8000` e o frontend na porta `3000`. As portas podem ser alteradas no `.env`:
+
+```dotenv
+APP_ENV=development
+BACKEND_PORT=8000
+FRONTEND_PORT=3000
+```
+
+O Compose monta os diretórios de código no container para refletir alterações locais. No frontend, `/app/node_modules` fica em um volume separado para não ser ocultado pelo bind mount.
+
+#### Exemplo de arquivos
+
+Em um projeto fullstack, a estrutura Docker fica assim:
+
+```text
+minha-aplicacao/
+├── backend/
+│   └── src/
+├── frontend/
+│   └── src/
+├── docker/
+│   ├── backend/
+│   │   └── Dockerfile
+│   └── frontend/
+│       └── Dockerfile
+├── .dockerignore
+├── .env.example
+└── docker-compose.yml
+```
+
+O `docker-compose.yml` gerado conecta os dois serviços e monta os caminhos do projeto:
+
+```yaml
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend/Dockerfile
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - ./backend:/app
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend/Dockerfile
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+```
+
+Para o mesmo exemplo, o Dockerfile de backend Python gerado é:
+
+```dockerfile
+FROM python:3.12-slim
+WORKDIR /app
+COPY backend/ ./
+RUN if [ -f requirements.txt ]; then pip install --no-cache-dir -r requirements.txt; fi
+ENV PYTHONUNBUFFERED=1
+EXPOSE 8000
+CMD ["python", "-m", "http.server", "8000"]
+```
+
+O Dockerfile de frontend JavaScript/TypeScript/Node é:
+
+```dockerfile
+FROM node:22-alpine
+WORKDIR /app
+COPY frontend/ ./
+RUN if [ -f package-lock.json ]; then npm ci; elif [ -f package.json ]; then npm install; fi
+EXPOSE 3000
+CMD ["sh", "-c", "if [ -f package.json ]; then npm run dev -- --host 0.0.0.0 --port 3000; else npx --yes serve . --listen 0.0.0.0:3000; fi"]
+```
+
+O Dockerfile Python usa `python:3.12-slim`, instala `requirements.txt` quando presente e expõe a porta `8000`. O Dockerfile JavaScript/TypeScript/Node usa `node:22-alpine`, instala dependências a partir do `package-lock.json` ou `package.json` e expõe a porta `3000`. Para PHP, Ruby e Java, são usadas imagens oficiais e portas padrão desses templates; linguagens sem template específico recebem uma base Alpine genérica.
+
+Os Dockerfiles são pontos de partida: revise o comando `CMD`, a porta e a instalação de dependências para corresponder ao framework e aos arquivos reais da aplicação. Por exemplo, um backend Django, FastAPI, Rails ou Spring pode precisar de um comando diferente do servidor simples incluído no template. O scaffold não instala Docker no computador.
+
+Para omitir os arquivos Docker ao gerar um projeto:
+
+```bash
+architool create minha-aplicacao -l python -a MVC -t backend --no-docker
+```
+
+No modo JSON, use `"features": { "docker": false }`. A opção remove os arquivos Docker da geração, mas não apaga arquivos de uma execução anterior. Se um arquivo Docker de destino já existir, o ArchiTool o preserva em vez de sobrescrevê-lo.
 
 ### Configuração por arquivo JSON
 
@@ -229,9 +338,9 @@ meu-projeto/
 │   │   ├── views/
 │   │   └── controllers/
 │   ├── frontend/
-│       ├── models/
-│       ├── views/
-│       └── controllers/
+│   │   ├── models/
+│   │   ├── views/
+│   │   └── controllers/
 │   └── database/
 │       └── migrations/
 ├── docker/
@@ -247,6 +356,8 @@ meu-projeto/
 ```
 
 Também são criados arquivos de exemplo vazios nas camadas da arquitetura. A extensão desses arquivos depende da linguagem selecionada.
+
+Em projetos `backend`, a configuração JSON também aceita `project_structure` igual a `layered`, `modular` ou `multi-service`. Essas variações recebem um Dockerfile em `docker/backend/Dockerfile`, mas não geram um Compose.
 
 ---
 
@@ -322,7 +433,7 @@ Também são criados arquivos de exemplo vazios nas camadas da arquitetura. A ex
 - criação de módulos e pastas específicas para estruturas backend configuradas;
 - criação de diretórios de banco, Docker e `.ia/skills` quando habilitados;
 - criação de arquivos de exemplo com extensões por linguagem;
-- criação de arquivos vazios de Docker e ambiente para `backend`, `frontend`, `fullstack` e `monolithic`;
+- geração de templates Docker com Dockerfiles preenchidos, Compose para `fullstack` e `monolithic`, `.dockerignore` e `.env.example`;
 - configuração de scaffolds para diversos frameworks;
 - criação de projeto a partir de um arquivo JSON;
 - instalação editável via `pip` e suporte a `pipx`.
@@ -331,7 +442,7 @@ Também são criados arquivos de exemplo vazios nas camadas da arquitetura. A ex
 
 - testes automatizados;
 - nomes de arquivo e conteúdo realmente personalizáveis;
-- tratamento completo de diretórios já existentes e prevenção de sobrescrita;
+- tratamento completo de diretórios de projeto já existentes; arquivos Docker gerados são preservados quando já existem;
 - execução segura e isolada dos comandos dos frameworks;
 - suporte consistente a frameworks em todas as linguagens listadas;
 - configuração completa de C/C++ e Zig;
@@ -367,7 +478,7 @@ python main.py create meu-projeto -l python -a MVC -t backend
 - adicionar templates reais para cada arquitetura;
 - permitir escolher entre diferentes estruturas de diretórios;
 - validar combinações de linguagem, framework e arquitetura;
-- gerar arquivos `.gitignore`, `Dockerfile` e configurações automaticamente;
+- personalizar os templates Docker por framework e adicionar configurações de produção;
 - evitar sobrescrita de projetos existentes;
 - adicionar testes para criação de diretórios e arquivos;
 - publicar opções de configuração mais flexíveis;
