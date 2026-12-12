@@ -84,6 +84,28 @@ Os parâmetros são:
 | `--type` | `-t` | ✅ | Tipo do projeto: `backend`, `frontend`, `fullstack` ou `monolithic` |
 | `--docker` / `--no-docker` | — | Não | Inclui ou omite os arquivos e diretórios Docker; habilitado por padrão |
 | `--ai-skills` / `--no-ai-skills` | — | Não | Inclui ou omite `.ia/skills`; habilitado por padrão |
+'
+### Skills de IA padrão
+
+As skills são incluídas por padrão em todos os tipos de projeto. Cada uma fica em uma pasta independente e contém um `SKILL.md` com orientações para agentes de IA sobre a estrutura e a manutenção do projeto:
+
+```text
+.ia/
+└── skills/
+  ├── architecture-design/SKILL.md
+  ├── configuration-management/SKILL.md
+  ├── module-boundaries/SKILL.md
+  ├── project-structure/SKILL.md
+  └── testing-strategy/SKILL.md
+```
+
+- `project-structure`: mantém a organização de diretórios e arquivos coerente com o tipo e a arquitetura do projeto;
+- `architecture-design`: orienta responsabilidades das camadas, direção das dependências e registro de decisões arquiteturais;
+- `module-boundaries`: define responsabilidades e contratos entre módulos para reduzir acoplamento;
+- `configuration-management`: organiza configurações por ambiente e orienta o uso seguro de variáveis e segredos;
+- `testing-strategy`: relaciona a estratégia de testes às camadas, aos módulos e aos contratos do projeto.
+
+Os arquivos podem ser editados independentemente para adequar as orientações a cada projeto. Use `--no-ai-skills` no comando `create` ou configure `features.ai_skills` como `false` no `config.json` para não gerar essas skills.
 
 ### Tipos de projeto
 

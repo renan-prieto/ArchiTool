@@ -19,4 +19,4 @@ architool = "architool.commands:app"
 include = ["architool*"]
 
 [tool.setuptools.package-data]
-architool = ["data/*.json"]
+architool = ["data/*.json", "data/skills/*/SKILL.md"]

@@ -98,6 +98,7 @@ def _compose_content(project_type):
 
 def _write_if_missing(path, content):
     if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
 
 
@@ -201,6 +202,12 @@ def createArchives(language, architecture, project, type, docker=True, ai_skills
         if module_base:
             for module in modules:
                 (module_base / str(module).strip().replace(" ", "-")).mkdir(parents=True, exist_ok=True)
+
+    if ai_skills:
+        skills_template = DATA_DIR / "skills"
+        for skill_file in skills_template.rglob("SKILL.md"):
+            target = root / ".ia" / "skills" / skill_file.relative_to(skills_template)
+            _write_if_missing(target, skill_file.read_text(encoding="utf-8"))
 
     if not ai_skills:
         ai_dir = root / ".ia"
